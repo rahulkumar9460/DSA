@@ -223,3 +223,101 @@ Arithmetic Slices II
 1937. Maximum Number of Points with Cost
 1594. Maximum Non-Negative Product
 1301. Number of Paths with Max Score
+
+
+
+# Pattern 1: 0/1 Knapsack
+
+General state:
+\[
+dp[i][w] = \text{best answer using first }i\text{ items}
+\]
+
+Transition:
+\[
+dp[i][w] = \max(dp[i-1][w], value_i+dp[i-1][w-weight_i])
+\]
+
+LeetCode	Problem	Difficulty
+416	Partition Equal Subset Sum	Medium
+1049	Last Stone Weight II	Medium
+2915	Length of the Longest Subsequence That Sums to Target	Medium
+494	Target Sum	Medium
+956	Tallest Billboard	Hard
+2742	Painting the Walls	Hard
+
+# Pattern 2: Subset Sum and Partition D
+This is closely related to 0/1 Knapsack, but the objective is usually to find whether a subset exists or optimize a partition.
+
+Recognition:
+- Divide an array into two subsets.
+- Find a subset with a particular sum.
+- Minimize the difference between two subset sums.
+- Split into equal-sum groups.
+
+LeetCode	Problem	Difficulty
+416	Partition Equal Subset Sum	Medium
+698	Partition to K Equal Sum Subsets	Medium
+2035	Partition Array Into Two Arrays to Minimize Sum Difference	Hard
+805	Split Array With Same Average	Hard
+1755	Closest Subsequence Sum	Hard
+
+
+# Pattern 3: Unbounded Knapsack
+Recognition: You can select the same item unlimited times.
+
+For example, in Coin Change, you can use the same denomination repeatedly.
+
+Transition:
+\[
+dp[w] = \min(dp[w],1+dp[w-weight_i])
+\]
+
+LeetCode	Problem	Difficulty
+322	Coin Change	Medium
+518	Coin Change II	Medium
+279	Perfect Squares	Medium
+1449	Form Largest Integer With Digits That Add up to Target	Hard
+
+# Pattern 4: Bounded Knapsack
+Recognition: Each item can be selected a limited number of times.
+
+For example:
+- Item A can be selected at most 3 times.
+- Item B can be selected at most 5 times.
+
+LeetCode	Problem	Difficulty
+2585	Number of Ways to Earn Points	Hard
+2902	Count of Sub-Multisets With Bounded Sum	Hard
+
+# Pattern 5: Multidimensional Knapsack
+Recognition: You have multiple independent resource constraints.
+
+For example:
+- Maximum zeros.
+- Maximum ones.
+- Maximum budget.
+- Maximum weight.
+State:
+\[
+dp[c_1][c_2] = \text{best answer under two capacities}
+\]
+
+LeetCode	Problem	Difficulty
+474	Ones and Zeroes	Medium
+879	Profitable Schemes	Hard
+2431	Maximize Total Tastiness of Purchased Fruits	Medium
+
+# Pattern 6: Knapsack with Counting
+LeetCode	Problem	Difficulty
+518	Coin Change II	Medium
+494	Target Sum	Medium
+1155	Number of Dice Rolls With Target Sum	Medium
+2585	Number of Ways to Earn Points	Hard
+879	Profitable Schemes	Hard
+2518	Number of Great Partitions	Hard
+
+# Pattern 7: Multiple Choice / Group Knapsack
+LeetCode	Problem	Difficulty
+2218	Maximum Value of K Coins From Piles	Hard
+1981	Minimize the Difference Between Target and Chosen Elements	Medium
